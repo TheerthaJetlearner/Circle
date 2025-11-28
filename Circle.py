@@ -13,11 +13,28 @@ class circle():
         self.surface = screen
 
     def draw(self):
-
         pygame.draw.circle(self.surface, self.color, self.pos, self.radius, self.width)
 
-pygame.display.update()
-
+    def grow(self, a):
+        self.radius = self.radius + a
+        pygame.draw.circle(self.surface, self.color, self.pos, self.radius, self.width)
+        
+        
 circ = circle((300,220),"green", 100, 90)
 
 circ.draw()
+
+pygame.display.update()
+    
+
+while 1:
+    for event in pygame.event.get():
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            #screen.fill(255,255,255)
+            circ.draw()
+            pygame.display.update()
+        elif event.type == pygame.MOUSEBUTTONUP:
+            screen.grow(20)
+            pygame.display.update()
+
+
